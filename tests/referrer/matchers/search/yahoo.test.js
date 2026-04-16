@@ -11,3 +11,9 @@ test('parses yahoo referrer', () => {
 
     expect(result).toMatchObject({ type: 'search', source: 'yahoo' });
 });
+
+test('parses yahoo referrer query', () => {
+    const result = yahoo(new URL('https://example.com'), new URL('https://search.yahoo.com/search?q=example'))
+
+    expect(result).toMatchObject({ type: 'search', source: 'yahoo', query: 'example' });
+});
